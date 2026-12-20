@@ -198,6 +198,15 @@ footer .inner{position:relative;z-index:2}
 .foot-line{margin-top:24px;font-family:var(--mono);font-size:10.5px;letter-spacing:.32em;text-transform:uppercase}
 .foot-bless{margin-top:18px;font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,2.6vw,1.4rem);color:var(--cream-dim)}
 .foot-small{margin-top:56px;font-family:var(--mono);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(243,236,222,.55)}
+.credit{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:100;display:inline-flex;align-items:baseline;gap:8px;max-width:calc(100vw - 28px);padding:9px 16px 10px;border:1px solid rgba(244,201,138,.38);border-radius:999px;background:rgba(11,34,36,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(244,201,138,.16);text-decoration:none;white-space:nowrap;transition:border-color .35s,background .35s,box-shadow .35s,transform .25s var(--ease);animation:credit-in 1.1s var(--ease) 1.4s both}
+@keyframes credit-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.credit .by{font-family:var(--mono);font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--cream-dim)}
+.credit .name{font-family:var(--serif);font-style:italic;font-weight:500;font-size:15.5px;letter-spacing:.01em;background:linear-gradient(100deg,var(--gold),#ffe9bd 45%,var(--marigold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.credit .sparkle{font-size:10px;color:var(--marigold);align-self:center;transition:transform .45s var(--ease)}
+.credit:hover,.credit:focus-visible{border-color:rgba(244,201,138,.85);background:rgba(11,34,36,.88);box-shadow:0 14px 38px rgba(0,0,0,.45),0 0 22px rgba(244,201,138,.35),inset 0 1px 0 rgba(244,201,138,.25);transform:translateY(-2px)}
+.credit:hover .sparkle{transform:rotate(90deg) scale(1.2)}
+.credit:active{transform:scale(.97)}
+@media(max-width:480px){.credit{right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:7px 13px 8px;gap:6px}.credit .name{font-size:13.5px}.credit .by{font-size:7.5px;letter-spacing:.24em}}
 #lightbox{position:fixed;inset:0;z-index:200;background:rgba(6,20,21,.96);display:none;align-items:center;justify-content:center}
 #lightbox.open{display:flex}
 .lb-img{max-width:min(94vw,760px);max-height:84svh;border-radius:14px;box-shadow:0 40px 110px rgba(0,0,0,.7);transition:opacity .3s,transform .3s}
@@ -360,6 +369,8 @@ footer .inner{position:relative;z-index:2}
     <p class="foot-small reveal" style="--i:4">SR · With love, from both families</p>
   </div>
 </footer>
+
+<a class="credit" href="https://saibhargavareddysathi.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Made by Sathi Sai Bhargava Reddy — visit his portfolio (opens in a new tab)" title="Visit Sathi Sai Bhargava Reddy's portfolio"><span class="sparkle" aria-hidden="true">✦</span><span class="by">Made by</span><span class="name">Sathi Sai Bhargava Reddy</span></a>
 
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer">
   <button class="lb-btn" id="lbClose" type="button" aria-label="Close viewer">✕</button>
